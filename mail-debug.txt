@@ -1,0 +1,445 @@
+Return-Path: <bounces+20216706-737f-aklenner=gmx.net@em7877.tm.openai.com>
+Authentication-Results: gmx.net; dkim=pass header.i=@tm.openai.com
+ header.s=s1; spf=pass
+ smtp.mailfrom=bounces+20216706-737f-aklenner=3Dgmx.net@em7877.tm.openai.com;
+ dmarc=pass header.from=tm.openai.com policy.dmarc=reject; iprev=pass
+ policy.iprev=134.128.94.71
+Received: from o44.ptr7625.openai.com ([134.128.94.71]) by mx-ha.gmx.net
+ (mxgmx108 [212.227.15.151]) with ESMTPS (Nemesis) id 1MbTfd-1xOXpA0GLp-00apEY
+ for <aklenner@gmx.net>; Thu, 23 Jul 2026 23:44:17 +0200
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tm.openai.com;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	reply-to:to:cc:content-type:date:from:subject:to;
+	s=s1; t=1784843055;
+	bh=/8KochMp/fgcugkMNMgdwspjVMTblnoKZ1UCiTmnjnY=;
+	b=mXC7F0XpoJAT2T1aXzu4nX5hXpNT2H/ixisJlgfInjGKYrGFFY52UVQjJ4slM5HnCLZ0
+	RFi1Pgl9PT/tkfTUgAcigXymUOPhcWNh8i/AQ0lDFGR517myu3Hs78W4qlcSCygOijIThk
+	BzjB8hSu+7/8ET2YoIFGHXF62rDM8bZffyVshGAH3SMEHDDzrF249SSACTBeeKDEWUeyUt
+	JCwevZwZUDjTjWjlgyB7TZ+yPRyKTxDTq0GwMAVo33lzjOtKChmbZKRKSAw8dR7uSyOc/E
+	VMPHabFUbe3qZRgXmEr3ShrLKbHvkuzIHZJs1NYGkaScNk83TyhGiC9TgcfpF2kQ==
+Received: by recvd-584b87ff8d-jl2fm with SMTP id recvd-584b87ff8d-jl2fm-1-6A628B2F-13
+	2026-07-23 21:44:15.094892128 +0000 UTC m=+93345.052203982
+Received: from MjAyMTY3MDY (unknown)
+	by geopod-ismtpd-37 (SG) with HTTP
+	id BrbU7ZBkTPuixcuMkTGDfw
+	Thu, 23 Jul 2026 21:44:15.082 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=iso-8859-1
+Date: Thu, 23 Jul 2026 21:44:15 +0000 (UTC)
+From: noreply@tm.openai.com
+Mime-Version: 1.0
+Message-ID: <BrbU7ZBkTPuixcuMkTGDfw@geopod-ismtpd-37>
+Subject: Your temporary ChatGPT login code
+Reply-To: noreply@tm.openai.com
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EwgPQEA+gt=2F9mQv4JaEv+7QzQlZ2sWTAFlaEr+UWceqKCaKPsIyzJ7CbUv?=
+ =?us-ascii?Q?5ieNPLqjj3a8v8ocB7XJ8y1ivu7js9yekiGTYH0?=
+ =?us-ascii?Q?08v9RaQ6SQ3elgO8DO64bNlZGJuGawls7dHEpGB?=
+ =?us-ascii?Q?RxYNBc4tzbwHBbdzn7HqTziPMJAZIvUhR6mCIrS?=
+ =?us-ascii?Q?ra3iHy5TpnYw9Apy7K1l43U7hWsMn3rDU+szeom?=
+ =?us-ascii?Q?Q=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BoMNuFmcP5rq+Py=2FzrrMdK6QuthCfWhsA2OXF?=
+ =?us-ascii?Q?d2ogPal5ecNFS2d9sR6gemXdd8Z7haYPWzNeVm8?=
+ =?us-ascii?Q?pN2N9SN6k4Eum9jYh4xkfkxsuh37bkeGFkybO4w?=
+ =?us-ascii?Q?XSTikYsTx7UCACvhP5ODzJKlnu4Zi5cX2h=2FcwPY?=
+ =?us-ascii?Q?0zTL94IP6jM9HpNQJZXppcgkiOH62r3lbR27RBZ?=
+ =?us-ascii?Q?PjADnZzJYQS5p5CxouiwEo=3D?=
+To: aklenner@gmx.net
+X-Entity-ID: u001.bVuJR+6WQkYgHBZFem2ybw==
+Envelope-To: <aklenner@gmx.net>
+UI-InboundReport: unknown:2;M01:P0:BXLb8Y9KFYQ=;1A+s/WUjkRVABcEa192NLbJKtr70
+ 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
+
+<html>
+  <head>
+    <title>Your temporary ChatGPT login code</title>
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1" />
+    <style type=3D"text/css">
+      @font-face {
+        font-family: "S=F6hne";
+        src: url(https://cdn.openai.com/common/fonts/soehne/soehne-buch.wof=
+f2)
+            format("woff2");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+      .ExternalClass,
+      .ExternalClass div,
+      .ExternalClass font,
+      .ExternalClass p,
+      .ExternalClass span,
+      .ExternalClass td,
+      img {
+        line-height: 100%;
+      }
+      #outlook a {
+        padding: 0;
+      }
+      .ExternalClass,
+      .ReadMsgBody {
+        width: 100%;
+      }
+      a,
+      blockquote,
+      body,
+      li,
+      p,
+      table,
+      td {
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+      }
+      table,
+      td {
+        mso-table-lspace: 0;
+        mso-table-rspace: 0;
+      }
+      img {
+        -ms-interpolation-mode: bicubic;
+        border: 0;
+        height: auto;
+        outline: 0;
+        text-decoration: none;
+      }
+      table {
+        border-collapse: collapse !important;
+      }
+      #bodyCell,
+      #bodyTable,
+      body {
+          height: 100% !important;
+          margin: 0;
+          padding: 0;
+          font-family: S=F6hne, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+      #bodyCell {
+        padding: 20px;
+      }
+      #bodyTable {
+        width: 560px;
+      }
+      @media only screen and (max-width: 480px) {
+        #bodyCell,
+        #bodyTable,
+        body {
+          width: 100% !important;
+        }
+        a,
+        blockquote,
+        body,
+        li,
+        p,
+        table,
+        td {
+          -webkit-text-size-adjust: none !important;
+        }
+        body {
+          min-width: 100% !important;
+        }
+        #bodyTable {
+          max-width: 560px !important;
+        }
+        #signIn {
+          max-width: 280px !important;
+        }
+      }
+    </style>
+    <!--[if mso]>
+        <style type=3D"text/css">
+          #bodyCell,
+          #bodyTable,
+          body {
+            font-family: Helvetica, Arial, sans-serif; !important
+          }
+        </style>
+    <![endif]-->
+
+  </head>
+  <body>
+    <center>
+      <table
+        style=3D"width: 560px;-webkit-text-size-adjust: 100%;-ms-text-size-=
+adjust: 100%;mso-table-lspace: 0pt;mso-table-rspace: 0pt;margin: 0;padding:=
+ 0;border-collapse: collapse !important;height: 100% !important;background-=
+color: #ffffff;"
+        align=3D"center"
+        border=3D"0"
+        cellpadding=3D"0"
+        cellspacing=3D"0"
+        height=3D"100%"
+        width=3D"100%"
+        id=3D"bodyTable"
+      >
+        <tr>
+          <td
+            align=3D"center"
+            valign=3D"top"
+            id=3D"bodyCell"
+            style=3D"-webkit-text-size-adjust: 100%;-ms-text-size-adjust: 1=
+00%;mso-table-lspace: 0pt;mso-table-rspace: 0pt;margin: 0;padding: 0 16px;h=
+eight: 100% !important;"
+          >
+            <div class=3D"top" style=3D"background-color: #ffffff;color:#20=
+2123; padding: 56px 0 32px 0;">
+              <p
+                style=3D"text-align: left;-webkit-text-size-adjust: 100%;-m=
+s-text-size-adjust: 100%; margin: 0;"
+              >
+               =20
+                <img
+                  src=3D"https://cdn.openai.com/API/logo-assets/openai-logo=
+-email-header-2.png"
+                  width=3D"560"
+                  height=3D"168"
+                  alt=3D"OpenAI"
+                  title=3D""
+                  style=3D"height:36px;width:auto;-ms-interpolation-mode: b=
+icubic;border: 0;line-height: 100%;outline: none;text-decoration: none;"
+                >
+               =20
+              </p>
+            </div>
+            <table
+              class=3D"main"
+            >
+              <tr>
+                  <td style=3D"background-color: #ffffff;color:#353740; tex=
+t-align: left; line-height:1.5;">
+                      <p style=3D"font-size: 16px; line-height: 24px; margi=
+n: 0;">
+                        Enter this temporary verification code to continue:
+                      </p>
+
+                      <p style=3D"font-family: Menlo, Monaco, Lucida Consol=
+e, Arial; font-size: 24px; line-height: 28px; background-color: #F3F3F3; co=
+lor: #5D5D5D; border-radius: 16px; padding: 28px 24px; margin: 24px 0;">
+                        <!--[if mso]>
+                            <span style=3D"font-family: Lucida Console, Ari=
+al, sans-serif;">
+                        <![endif]-->
+                        269232
+                        <!--[if mso]>
+                            </span>
+                        <![endif]-->
+                      </p>
+
+                     =20
+
+                      <p style=3D"font-size: 16px; line-height: 24px; text-=
+align: left; margin: 0; margin-bottom: 24px;">
+                       =20
+                          If you were not trying to log in to ChatGPT, plea=
+se <a href=3D"https://u20216706.ct.sendgrid.net/ls/click?upn=3Du001.IQLfsj4=
+kk-2BK7JhymNusRMmfwoG2v3nTgHW39-2Fobue0v2VhH5-2BE0zo7ACY99-2FinDaFd7n4QXFQ8=
+8vaAvg4Yh-2FvnUDCf4-2BAFFfzo-2Fq7TrRncfLPouhbxwQ5rhmu-2BvEVX60kOH4_ob9SXfvP=
+WLyL-2F0H0nrQiVdZy1wakwJ5tD02VdZcs1Qoc5ULlMZOvr-2FhViSNPLyO8CTjyop2VtRVT3oS=
+DDTouApXwG4cg9RWeO0w23MPqN7mbHjKH7KnhQmLQmBuwxjcTSLg6Hztji-2BwhdEknT2jB2RV-=
+2BZQaeI0w-2FlW8t-2FXd7-2BrEl-2ByGy0Mecm4-2FA-2FGl0M-2FweNzrSqkJnOMf8jGUAGjY=
+7h-2Fh6j4bmurIR9tmk3KmnQAyp2o71Yqr-2FlehghU8KLD6IlFVykzQrtg9Yca5weNwzem64FK=
+e-2Bqt-2F6E-2Fg1AD6bm-2BfV3f3cYLFQIfD1H711NVYI2tZu1IZZwY94PjN4X-2FrpGGB1na-=
+2BjfsmYoaEcUGc-2B4RyaLh2FxULrSjx4-2FsS34tRFw-2BKcEKEZQiQNzAJ6wLYWpzPnU6tND2=
+Tb7roFThnxXw0-3D">reset your password</a>.
+                       =20
+                      </p>
+
+                      <p style=3D"-webkit-text-size-adjust: 100%;-ms-text-s=
+ize-adjust: 100%; margin: 0; color: #8F8F8F;">
+                        <br/>Best,<br/>The ChatGPT team
+                      </p>
+                  </td>
+              </tr>
+
+              <tr>
+                <td>
+                    <p style=3D"height: 1px; width: 100%; background: #E5E5=
+E5; margin: 40px 0;"></p>
+                </td>
+              </tr>
+            </table>
+            <table
+              class=3D"footer"
+              style=3D"text-align: left;background: #ffffff;color:#6e6e80;w=
+idth: 100%;"
+            >
+                <tr>
+                    <td>
+                       =20
+                        <img
+                        src=3D"https://cdn.openai.com/API/logo-assets/opena=
+i-logo-email-header-2.png"
+                        width=3D"64"
+                        alt=3D"OpenAI"
+                        title=3D""
+                        style=3D"width:64px;height:auto;-ms-interpolation-m=
+ode: bicubic;border: 0;line-height: 100%;outline: none;text-decoration: non=
+e;margin-bottom: 16px;"
+                    >
+                       =20
+
+                    </td>
+                </tr>
+                <tr>
+                    <td style=3D"font-size: 12px; line-height: 16px; paddin=
+g-bottom: 16px;">
+                        <p style=3D"margin: 0;">
+                           =20
+                                <a style=3D"color: #8F8F8F" href=3D"https:/=
+/u20216706.ct.sendgrid.net/ls/click?upn=3Du001.IQLfsj4kk-2BK7JhymNusRMtxuwN=
+yiH8tHYK-2BH0HuuCVk-3D0Tqx_ob9SXfvPWLyL-2F0H0nrQiVdZy1wakwJ5tD02VdZcs1Qoc5U=
+LlMZOvr-2FhViSNPLyO8CTjyop2VtRVT3oSDDTouApXwG4cg9RWeO0w23MPqN7mbHjKH7KnhQmL=
+QmBuwxjcTSLg6Hztji-2BwhdEknT2jB2RV-2BZQaeI0w-2FlW8t-2FXd7-2BrEl-2ByGy0Mecm4=
+-2FA-2FGl0M-2FweNzrSqkJnOMf8jGUAGjY7h-2Fh6j4bmurIR9tmk3KmnQAxJZRRcR2aJgyHwO=
+VBNQvYHFrkXDLwo4-2BF7L-2BQBflthcz4c-2FILQ-2FfIYEQwzTJDeqmB6qfcoDrk67SLjmiJh=
+1laEknMU4P3mk6MikL0tqZ8C-2BCk-2B-2Bb8DIaL-2FTrJN-2B1x4tYnBtLijaodtYVU0ZbFeo=
+6zD-2FXe-2F5-2FyetyKep4H5QfNtxPPaJHr11-2FmRRwxt43On7qI-3D">ChatGPT</a>
+                           =20
+
+                        </p>
+                        <p style=3D"margin: 0;">
+                            <a style=3D"color: #8F8F8F" href=3D"https://u20=
+216706.ct.sendgrid.net/ls/click?upn=3Du001.IQLfsj4kk-2BK7JhymNusRMmfwoG2v3n=
+TgHW39-2Fobue0tn1LK51XoZKbBfyGht7CMaf-FA_ob9SXfvPWLyL-2F0H0nrQiVdZy1wakwJ5t=
+D02VdZcs1Qoc5ULlMZOvr-2FhViSNPLyO8CTjyop2VtRVT3oSDDTouApXwG4cg9RWeO0w23MPqN=
+7mbHjKH7KnhQmLQmBuwxjcTSLg6Hztji-2BwhdEknT2jB2RV-2BZQaeI0w-2FlW8t-2FXd7-2Br=
+El-2ByGy0Mecm4-2FA-2FGl0M-2FweNzrSqkJnOMf8jGUAGjY7h-2Fh6j4bmurIR9tmk3KmnQAz=
+wqZ06vq6R8yCkZSRf-2BsWeuMmDAL80M0Z8RZpTOpxOD8STYx1LDeVNLqeo1Zchwh-2FlQQMBWb=
+JWTUmRxnpECg9kApAWKqK2Lr53xtJLdW2i2CkCEorlh4yiFcSX8qv55-2BpWDJg-2BXdaybmS8t=
+EhsmK-2F4ZKZy3TRSD5LdieRZEm03uERVhbo2Tgc03ghtA71Cr0Q-3D">Help center</a>
+                        </p>
+                    </td>
+                </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </center>
+  <img src=3D"https://u20216706.ct.sendgrid.net/wf/open?upn=3Du001.2Ku4M02S=
+uzUGiMEA1GIFoEyq-2FFZhNxS0zdDoZfTq3Z7eiqEDuupEPMRmWCClaNns1LLUYnbnHRq46abSp=
+XRNDvNPoauFLQk1BRzD4QyjUswJdFOwGOIaQeIWG0VBZsST8nPuptVl1xxFD7JnrZWl8st6O3F-=
+2BKiBXlZMGyECwta52T9AXGrH84QQLJskV8H8s3tp-2Fqdij3NFbkXeMBkwiaPa5DB9xFJKzJam=
+4LK1TsBBmUU8fu1n3vZAiWfOM1EakXBYhotayKU8VGB-2BFDXiBHGMRWwAeOFbC7zR51RBtdkeD=
+Nb5x5mhST0EGmHT6dlCmUr44uyANV6n4kEg6mPcgf1wzSTrmeDQFmwFtl4HNooH-2FDVOz-2FNf=
+rS8ZKfC5KVnbXR-2FpywIYt-2BuG4mriAzSwVYM3xAjY90KyqHrVKClhssJU-3D" alt=3D"" w=
+idth=3D"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1=
+px !important;border-width:0 !important;margin-top:0 !important;margin-bott=
+om:0 !important;margin-right:0 !important;margin-left:0 !important;padding-=
+top:0 !important;padding-bottom:0 !important;padding-right:0 !important;pad=
+ding-left:0 !important;"/></body>
+</html>
