@@ -1,5 +1,8 @@
-module.exports = (database) => {
+const storage =
+    require("./storage");
 
+
+module.exports = (database) => {
 
     return {
 
@@ -8,19 +11,7 @@ module.exports = (database) => {
         =========================================
         MAILKONTO SPEICHERN
         =========================================
-
-        username:
-            interner Benutzer
-
-        email:
-            GMX Adresse
-
-        password:
-            GMX Passwort
-
-        =========================================
         */
-
 
         saveAccount(
             username,
@@ -28,25 +19,29 @@ module.exports = (database) => {
             password
         ) {
 
-
-            database.mailAccounts[username] = {
-
+            database.mailAccounts[
+                username
+            ] = {
 
                 email,
 
                 password,
 
                 created:
-                    new Date().toISOString()
-
+                    new Date()
+                        .toISOString()
 
             };
+
+
+            storage.save(
+                database
+            );
 
 
             return true;
 
         },
-
 
 
         /*
@@ -55,16 +50,17 @@ module.exports = (database) => {
         =========================================
         */
 
-
         getAccount(username) {
 
-
-            return database.mailAccounts[username]
-                || null;
-
+            return (
+                database.mailAccounts[
+                    username
+                ]
+                ||
+                null
+            );
 
         },
-
 
 
         /*
@@ -73,29 +69,33 @@ module.exports = (database) => {
         =========================================
         */
 
-
         deleteAccount(username) {
 
-
             if (
-                database.mailAccounts[username]
+                !database.mailAccounts[
+                    username
+                ]
             ) {
 
-                delete database.mailAccounts[username];
-
-                return true;
+                return false;
 
             }
 
 
-            return false;
+            delete database.mailAccounts[
+                username
+            ];
 
+
+            storage.save(
+                database
+            );
+
+
+            return true;
 
         }
 
-
-
     };
-
 
 };

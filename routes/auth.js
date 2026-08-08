@@ -1,4 +1,5 @@
-const { v4: uuidv4 } = require("uuid");
+const crypto = require("crypto");
+const storage = require("../services/storage");
 
 
 module.exports = (app, database) => {
@@ -8,198 +9,257 @@ module.exports = (app, database) => {
     =========================================
     REGISTER
     =========================================
-    
-    POST /auth/register
-
-    Body:
-
-    {
-        "username":"test",
-        "password":"1234"
-    }
-
-    =========================================
     */
 
+    app.post(
+        "/auth/register",
+        (req, res) => {
 
-    app.post("/auth/register", (req, res) => {
+            const {
+                username,
+                password
+            } = req.body;
 
 
-        const {
-            username,
-            password
-        } = req.body;
+            if (!username || !password) {
+
+                return res
+                    .status(400)
+                    .json({
+
+                        success: false,
+
+                        error:
+                            "username und password fehlen"
+
+                    });
+
+            }
 
 
+            if (database.users[username]) {
 
-        if (!username || !password) {
+                return res
+                    .status(409)
+                    .json({
 
-            return res.status(400).json({
+                        success: false,
 
-                success:false,
-                error:"username und password fehlen"
+                        error:
+                            "Benutzer existiert bereits"
+
+                    });
+
+            }
+
+
+            database.users[username] = {
+
+                password,
+
+                created:
+                    new Date().toISOString()
+
+            };
+
+
+            storage.save(database);
+
+
+            res.json({
+
+                success: true,
+
+                message:
+                    "Benutzer erstellt"
 
             });
 
         }
-
-
-
-        if (database.users[username]) {
-
-            return res.status(409).json({
-
-                success:false,
-                error:"Benutzer existiert bereits"
-
-            });
-
-        }
-
-
-
-        database.users[username] = {
-
-            password,
-            created: new Date().toISOString()
-
-        };
-
-
-
-        res.json({
-
-            success:true,
-            message:"Benutzer erstellt"
-
-        });
-
-
-    });
-
+    );
 
 
     /*
     =========================================
     LOGIN
     =========================================
-
-    POST /auth/login
-
-
-    Body:
-
-    {
-        "username":"test",
-        "password":"1234"
-    }
-
-
-    Antwort:
-
-    {
-        token:"..."
-    }
-
-
-    =========================================
     */
 
+    app.post(
+        "/auth/login",
+        (req, res) => {
 
-    app.post("/auth/login", (req,res)=>{
-
-
-        const {
-            username,
-            password
-        } = req.body;
-
-
-
-        const user = database.users[username];
+            const {
+                username,
+                password
+            } = req.body;
 
 
+            const user =
+                database.users[username];
 
-        if (!user || user.password !== password) {
+
+            if (
+                !user ||
+                user.password !== password
+            ) {
+
+                return res
+                    .status(401)
+                    .json({
+
+                        success: false,
+
+                        error:
+                            "Login fehlgeschlagen"
+
+                    });
+
+            }
 
 
-            return res.status(401).json({
+            /*
+            Vorhandene Session suchen.
 
-                success:false,
-                error:"Login fehlgeschlagen"
+            Dadurch erhält derselbe Benutzer
+            nach einem erneuten Login möglichst
+            denselben Token.
+            */
+
+            let token = null;
+
+
+            for (
+                const existingToken
+                in database.sessions
+            ) {
+
+                const session =
+                    database.sessions[
+                        existingToken
+                    ];
+
+
+                if (
+                    session.username ===
+                    username
+                ) {
+
+                    token =
+                        existingToken;
+
+                    break;
+
+                }
+
+            }
+
+
+            /*
+            Nur wenn noch kein Token existiert,
+            wird ein neuer erzeugt.
+            */
+
+            if (!token) {
+
+                token =
+                    crypto.randomUUID();
+
+
+                database.sessions[token] = {
+
+                    username,
+
+                    created:
+                        new Date()
+                            .toISOString()
+
+                };
+
+            }
+
+
+            database.sessions[token].lastSeen =
+                new Date().toISOString();
+
+
+            storage.save(database);
+
+
+            res.json({
+
+                success: true,
+
+                token
 
             });
 
         }
-
-
-
-        const token = uuidv4();
-
-
-
-        database.sessions[token] = {
-
-            username,
-            created: new Date().toISOString()
-
-        };
-
-
-
-        res.json({
-
-            success:true,
-            token
-
-        });
-
-
-    });
-
+    );
 
 
     /*
     =========================================
     LOGOUT
     =========================================
-
-    POST /auth/logout
-
-    =========================================
     */
 
+    app.post(
+        "/auth/logout",
+        (req, res) => {
 
-    app.post("/auth/logout",(req,res)=>{
-
-
-        const token =
-            req.headers.authorization?.replace(
-                "Bearer ",
-                ""
-            )
-            ||
-            req.query.token;
+            let token = null;
 
 
+            const authorization =
+                req.headers.authorization;
 
-        if(token){
 
-            delete database.sessions[token];
+            if (
+                authorization &&
+                authorization.startsWith(
+                    "Bearer "
+                )
+            ) {
+
+                token =
+                    authorization.substring(7);
+
+            }
+
+
+            if (
+                !token &&
+                req.query.token
+            ) {
+
+                token =
+                    req.query.token;
+
+            }
+
+
+            if (token) {
+
+                delete database.sessions[
+                    token
+                ];
+
+                storage.save(database);
+
+            }
+
+
+            res.json({
+
+                success: true,
+
+                message:
+                    "Logout"
+
+            });
 
         }
-
-
-
-        res.json({
-
-            success:true,
-            message:"Logout"
-
-        });
-
-
-    });
-
+    );
 
 };

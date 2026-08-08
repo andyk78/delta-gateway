@@ -1,6 +1,44 @@
 {
-  "users": {},
-  "sessions": {},
+  "users": {
+    "test": {
+      "password": "1234",
+      "created": "2026-08-08T21:01:52.722Z"
+    }
+  },
+  "sessions": {
+    "4fbd6d1a-0273-4dcb-9632-46672e989ef8": {
+      "username": "test",
+      "created": "2026-08-08T21:02:12.222Z",
+      "lastSeen": "2026-08-08T21:02:12.222Z"
+    }
+  },
   "chats": {},
-  "mailAccounts": {}
+  "mailAccounts": {
+    "test": {
+      "email": "aklenner@gmx.net",
+      "password": "jabathehut4233A_J_Kgmx",
+      "created": "2026-08-08T21:10:06.947Z"
+    }
+  },
+  "push": {
+    "mail": {
+      "test": {
+        "uid": 25458,
+        "subject": "test",
+        "from": "aklenner@gmx.net",
+        "time": "2026-08-08T21:20:56.027Z"
+      }
+    }
+  },
+  "ui": {
+    "mailUnreadCount": {
+      "test": 1
+    }
+  },
+  "mailWatcherState": {
+    "test": {
+      "lastUid": 25458,
+      "updated": "2026-08-08T21:20:56.027Z"
+    }
+  }
 }
